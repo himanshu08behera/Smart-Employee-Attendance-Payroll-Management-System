@@ -1,0 +1,13 @@
+{% for r in rows %}
+<tr>
+  <td><div class="emp"><div class="avatar">{{ r.e.name|first|upper }}</div><div><a href="{% url 'employee_detail' r.e.id %}"><b>{{ r.e.name }}</b></a><small>{{ r.e.empid }}</small></div></div></td>
+  <td>{{ r.e.dname.dname }}</td>
+  <td>{% if r.a.check_in %}{{ r.a.check_in|time:"h:i A" }}{% if r.a.is_late %} <span class="badge b-Late">Late</span>{% endif %}{% else %}-{% endif %}</td>
+  <td>{% if r.a.check_out %}{{ r.a.check_out|time:"h:i A" }}{% elif r.a.in_office %}<span class="badge b-Inside">In office</span>{% else %}-{% endif %}</td>
+  <td>{{ r.a.hours_worked|default:"-" }}</td>
+  <td><span class="badge b-{{ r.label|cut:' ' }}">{{ r.label }}</span></td>
+  <td><a class="icon-btn" title="Edit" href="{% url 'attendance_mark' %}?employee={{ r.e.id }}&date={{ day|date:'Y-m-d' }}"><i class="bi bi-pencil"></i></a></td>
+</tr>
+{% empty %}
+<tr><td colspan="7"><div class="empty"><i class="bi bi-calendar2"></i>No employees found</div></td></tr>
+{% endfor %}

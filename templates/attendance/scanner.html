@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}QR Scanner{% endblock %}
+{% block head %}<script src="https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1><span class="live-dot"></span>QR Attendance Scanner</h1><p>Show the employee's QR code to the webcam. First scan = check-in, second scan = check-out.</p></div>
+  <a class="btn btn-light" href="{% url 'movements' %}"><i class="bi bi-activity"></i> Movement Log</a></div>
+{% csrf_token %}
+<div class="scan-layout">
+  <div>
+    <div class="cam">
+      <div id="reader"><div class="cam-msg" id="camMsg">Starting camera...</div></div>
+      <div class="actions" style="margin-top:12px">
+        <button class="btn btn-green btn-sm" id="startBtn" type="button" style="display:none"><i class="bi bi-camera-video"></i> Start camera</button>
+        <button class="btn btn-red btn-sm" id="stopBtn" type="button" style="display:none"><i class="bi bi-stop-circle"></i> Stop camera</button>
+      </div>
+    </div>
+    <div class="card" style="margin-top:20px">
+      <h3><span><i class="bi bi-keyboard"></i> Camera not working? Type the code</span></h3>
+      <form id="manualForm" class="actions"><input id="manualToken" type="text" placeholder="Paste QR text here" style="flex:1"><button class="btn" type="submit">Submit</button></form>
+    </div>
+  </div>
+  <div>
+    <div class="result" id="result" data-api="{% url 'scan_api' %}"><i class="bi bi-qr-code-scan" style="font-size:3.5rem;color:#94a3b8"></i><h3 style="color:#64748b">Waiting for a QR code...</h3></div>
+    <div class="card" style="margin-top:20px"><h3><span><i class="bi bi-clock-history"></i> Today's recent scans</span></h3>
+      <div id="recentLog">
+      {% for l in recent %}<div class="list-item"><div><b>{{ l.employee.name }}</b><br><small style="color:#6b7280">{{ l.employee.empid }}</small></div>
+        <div style="text-align:right"><span class="badge {% if l.action == 'Check In' %}b-ok{% elif l.action == 'Check Out' %}b-Inside{% else %}b-grey{% endif %}">{{ l.action }}</span><br><small>{{ l.scanned_at|time:"h:i A" }}</small></div></div>
+      {% empty %}<div class="empty">No scans yet today</div>{% endfor %}</div></div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}{% load static %}<script src="{% static 'js/scanner.js' %}"></script>{% endblock %}

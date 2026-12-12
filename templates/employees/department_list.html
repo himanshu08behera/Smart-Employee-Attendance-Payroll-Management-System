@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}Departments{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Departments</h1><p>Add departments before adding employees</p></div></div>
+<div class="grid g-main">
+  <div class="card"><h3><span><i class="bi bi-diagram-3"></i> All departments</span></h3>
+    <table><thead><tr><th>Dept No</th><th>Name</th><th>Employees</th><th></th></tr></thead><tbody>
+    {% for d in depts %}<tr><td>{{ d.deptno }}</td><td><b>{{ d.dname }}</b></td><td>{{ d.employee_set.count }}</td>
+      <td><form class="inline" method="post" action="{% url 'department_delete' d.id %}">{% csrf_token %}<button class="icon-btn red" data-confirm="Delete department {{ d.dname }}?"><i class="bi bi-trash"></i></button></form></td></tr>
+    {% empty %}<tr><td colspan="4"><div class="empty"><i class="bi bi-diagram-3"></i>No departments yet</div></td></tr>{% endfor %}</tbody></table></div>
+  <div class="card"><h3><span><i class="bi bi-plus-circle"></i> Add department</span></h3>
+    <form method="post">{% csrf_token %}
+      <div class="field" style="margin-bottom:14px"><label>Department number</label><input type="number" name="deptno" min="1" required></div>
+      <div class="field" style="margin-bottom:14px"><label>Department name</label><input type="text" name="dname" required></div>
+      <button class="btn" type="submit"><i class="bi bi-plus-lg"></i> Add</button></form></div>
+</div>
+{% endblock %}

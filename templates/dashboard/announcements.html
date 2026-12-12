@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}Announcements{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Announcements</h1><p>{% if role == 'company' %}Messages posted here are shown to all your employees{% else %}News from your company{% endif %}</p></div></div>
+<div class="grid {% if role == 'company' %}g-main{% endif %}">
+  <div class="card">
+    <h3><span><i class="bi bi-megaphone"></i> All announcements</span></h3>
+    {% for a in items %}
+    <div class="ann">
+      <div style="display:flex;justify-content:space-between;gap:10px"><h4>{{ a.title }}</h4>
+        {% if role == 'company' %}<form class="inline" method="post" action="{% url 'announcement_delete' a.id %}">{% csrf_token %}<button class="icon-btn red" data-confirm="Delete this announcement?"><i class="bi bi-trash"></i></button></form>{% endif %}</div>
+      <p>{{ a.message|linebreaksbr }}</p><small>{{ a.created_on|date:"d M Y, h:i A" }}</small>
+    </div>
+    {% empty %}<div class="empty"><i class="bi bi-megaphone"></i>No announcements yet</div>{% endfor %}
+  </div>
+  {% if role == 'company' %}
+  <div class="card">
+    <h3><span><i class="bi bi-plus-circle"></i> New announcement</span></h3>
+    <form method="post">{% csrf_token %}
+      <div class="field" style="margin-bottom:14px"><label>Title</label><input type="text" name="title" required></div>
+      <div class="field" style="margin-bottom:14px"><label>Message</label><textarea name="message" rows="5" required></textarea></div>
+      <button class="btn" type="submit"><i class="bi bi-send"></i> Post</button>
+    </form>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{% endblock %} | PayrollPro</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body class="theme-{% block theme %}company{% endblock %}">
+<div class="auth">
+  <div class="auth-side">
+    <a href="{% url 'home' %}" style="color:#fff;font-weight:700;font-size:1.3rem"><i class="bi bi-wallet2" style="color:#fcd34d"></i> PayrollPro</a>
+    <h1>{% block side_title %}{% endblock %}</h1>
+    <p style="opacity:.85;margin-bottom:18px">{% block side_text %}{% endblock %}</p>
+    <ul>{% block side_list %}{% endblock %}</ul>
+  </div>
+  <div class="auth-form">
+    <div class="auth-box">
+      {% if messages %}{% for m in messages %}<div class="msg {{ m.tags }}">{{ m }}</div>{% endfor %}{% endif %}
+      {% block form %}{% endblock %}
+    </div>
+  </div>
+</div>
+</body>
+</html>

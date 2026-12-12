@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}Mark Attendance{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Mark / Correct Attendance</h1><p>Use this if an employee forgot to scan or the status needs correction</p></div></div>
+<div class="card" style="max-width:720px">
+  <form method="post">{% csrf_token %}
+    <div class="form-grid">
+      <div class="field"><label>Employee *</label><select name="employee" required><option value="">Select</option>
+        {% for e in emps %}<option value="{{ e.id }}" {% if sel == e.id|stringformat:"s" %}selected{% endif %}>{{ e.name }} ({{ e.empid }})</option>{% endfor %}</select></div>
+      <div class="field"><label>Date *</label><input type="date" name="date" value="{{ day|date:'Y-m-d' }}" required></div>
+      <div class="field"><label>Status *</label><select name="status" required>{% for v,l in statuses %}<option value="{{ v }}" {% if rec.status == v %}selected{% endif %}>{{ l }}</option>{% endfor %}</select></div>
+      <div class="field"><label>Remarks</label><input type="text" name="remarks" value="{{ rec.remarks }}"></div>
+      <div class="field"><label>Check in</label><input type="time" name="check_in" value="{{ rec.check_in|time:'H:i' }}"></div>
+      <div class="field"><label>Check out</label><input type="time" name="check_out" value="{{ rec.check_out|time:'H:i' }}"></div>
+    </div>
+    <div class="actions" style="margin-top:22px"><button class="btn" type="submit"><i class="bi bi-save"></i> Save</button><a class="btn btn-light" href="{% url 'attendance_list' %}">Cancel</a></div>
+  </form>
+</div>
+{% endblock %}

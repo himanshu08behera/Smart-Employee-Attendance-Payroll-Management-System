@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}Generate Slip{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Generate Salary Slip</h1><p>Salary is calculated from the attendance of the selected month</p></div></div>
+<div class="grid g-main">
+  <div class="card">
+    <form method="post">{% csrf_token %}
+      <div class="form-grid">
+        <div class="field"><label>Month</label><select name="month">{% for n,m in months %}<option value="{{ n }}" {% if n == month %}selected{% endif %}>{{ m }}</option>{% endfor %}</select></div>
+        <div class="field"><label>Year</label><select name="year">{% for y in years %}<option value="{{ y }}" {% if y == year %}selected{% endif %}>{{ y }}</option>{% endfor %}</select></div>
+        <div class="field full"><label>Employee</label><select name="employee"><option value="all">All active employees</option>{% for e in emps %}<option value="{{ e.id }}">{{ e.name }} ({{ e.empid }})</option>{% endfor %}</select></div>
+        <div class="field"><label>Allowances (&#8377;)</label><input type="number" step="0.01" min="0" name="allowances" value="0"></div>
+        <div class="field"><label>Deductions (&#8377;)</label><input type="number" step="0.01" min="0" name="deductions" value="0"></div>
+      </div>
+      <p class="hint" style="margin-top:16px">Tip: for "All employees", allowances and deductions are applied only to new slips. You can edit any slip later.</p>
+      <button class="btn" type="submit"><i class="bi bi-calculator"></i> Generate</button>
+    </form>
+  </div>
+  <div class="card"><h3><span><i class="bi bi-info-circle"></i> How salary is calculated</span></h3>
+    <ul style="padding-left:18px;line-height:1.9;font-size:.92rem">
+      <li><b>Per day</b> = monthly salary &divide; working days (Sundays are off)</li>
+      <li><b>Paid days</b> = Present + (Half Day &times; 0.5) + paid leave</li>
+      <li><b>Net salary</b> = per day &times; paid days + allowances &minus; deductions</li>
+      <li>Absent and unpaid leave days are not paid</li>
+    </ul></div>
+</div>
+{% endblock %}

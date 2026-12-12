@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><h1>Dashboard</h1><p>Welcome back, {{ request.user.first_name|default:request.user.username }}! &bull; {{ today|date:"l, d M Y" }}</p></div>
+  <div class="actions">
+    <a class="btn" href="{% url 'scanner' %}"><i class="bi bi-qr-code-scan"></i> Open Scanner</a>
+    <a class="btn btn-light" href="{% url 'employee_add' %}"><i class="bi bi-person-plus"></i> Add Employee</a>
+  </div>
+</div>
+
+<div class="grid g4" style="margin-bottom:20px">
+  <div class="stat s-purple"><div class="ic"><i class="bi bi-calendar2-check"></i></div><div><div class="num">{{ percent }}%</div><div class="lbl">Today's Attendance ({{ came }}/{{ total }})</div></div></div>
+  <div class="stat s-orange"><div class="ic"><i class="bi bi-people"></i></div><div><div class="num">{{ total }}</div><div class="lbl">Active Employees</div></div></div>
+  <div class="stat s-green"><div class="ic"><i class="bi bi-currency-rupee"></i></div><div><div class="num">&#8377;{{ payroll }}</div><div class="lbl">{{ payroll_label }}</div></div></div>
+  <div class="stat s-blue"><div class="ic"><i class="bi bi-door-open"></i></div><div><div class="num">{{ inside }}</div><div class="lbl">Inside Office Now</div></div></div>
+</div>
+
+<div class="grid g-main">
+  <div>
+    <div class="card">
+      <h3><span><i class="bi bi-receipt"></i> Recent Salary Slips</span><a class="btn btn-light btn-sm" href="{% url 'slip_list' %}">View all</a></h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Employee</th><th>Pay Period</th><th class="num">Net Salary</th></tr></thead>
+        <tbody>
+        {% for s in slips %}
+          <tr><td><div class="emp"><div class="avatar">{{ s.employee.name|first }}</div>{{ s.employee.name }}</div></td>
+              <td>{{ s.year }}-{{ s.month|stringformat:"02d" }}</td><td class="num"><b>&#8377;{{ s.net_salary }}</b></td></tr>
+        {% empty %}
+          <tr><td colspan="3"><div class="empty"><i class="bi bi-receipt"></i>No salary slips yet. <a href="{% url 'generate_slip' %}">Generate now</a></div></td></tr>
+        {% endfor %}
+        </tbody></table></div>
+    </div>
+
+    <div class="card">
+      <h3><span><i class="bi bi-bar-chart"></i> Last 7 days attendance</span></h3>
+      <div class="bars">
+        {% for w in week %}<div class="bar"><b>{{ w.count }}</b><span class="fill" style="height:{{ w.percent }}%"></span>{{ w.label }}</div>{% endfor %}
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <div class="card">
+      <h3><span><i class="bi bi-person-walking"></i> On Leave Today</span></h3>
+      {% for l in on_leave %}
+      <div class="list-item"><div class="emp"><div class="avatar">{{ l.employee.name|first }}</div><div>{{ l.employee.name }}<small>{{ l.employee.dname.dname }}</small></div></div><span class="badge b-Leave">Leave</span></div>
+      {% empty %}<div class="empty"><i class="bi bi-emoji-smile"></i>Nobody is on leave today</div>{% endfor %}
+    </div>
+
+    {% if pending_leaves %}
+    <div class="card" style="border-left:5px solid #f59e0b"><h3><span><i class="bi bi-hourglass-split"></i> {{ pending_leaves }} leave request(s) waiting</span></h3>
+      <a class="btn btn-sm" href="{% url 'manage_leaves' %}">Review now</a></div>
+    {% endif %}
+
+    <div class="card">
+      <h3><span><i class="bi bi-megaphone"></i> Announcements</span><a class="btn btn-light btn-sm" href="{% url 'announcements' %}">Manage</a></h3>
+      {% for a in announcements %}<div class="ann"><h4>{{ a.title }}</h4><small>{{ a.created_on|date:"d M Y" }}</small></div>
+      {% empty %}<div class="empty">No announcements</div>{% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

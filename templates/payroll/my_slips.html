@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block title %}My Salary Slips{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>My Salary Slips</h1><p>Only your own slips are visible</p></div></div>
+<div class="stat s-purple" style="margin-bottom:20px;max-width:520px"><div class="ic"><i class="bi bi-graph-up-arrow"></i></div>
+  <div><div class="num">&#8377;{{ p.expected_salary }}</div><div class="lbl">Expected salary this month (attendance rate {{ p.rate }}%)</div></div></div>
+<div class="card"><div class="table-wrap"><table><thead><tr><th>Period</th><th class="num">Paid days</th><th class="num">Allowances</th><th class="num">Deductions</th><th class="num">Net salary</th><th></th></tr></thead><tbody>
+  {% for s in slips %}<tr><td>{{ s.year }}-{{ s.month|stringformat:"02d" }}</td><td class="num">{{ s.paid_days }} / {{ s.working_days }}</td><td class="num">&#8377;{{ s.allowances }}</td><td class="num">&#8377;{{ s.deductions }}</td>
+    <td class="num"><b>&#8377;{{ s.net_salary }}</b></td><td><a class="icon-btn" href="{% url 'slip_view' s.id %}"><i class="bi bi-eye"></i></a> <a class="icon-btn" href="{% url 'slip_pdf' s.id %}"><i class="bi bi-file-earmark-pdf"></i></a></td></tr>
+  {% empty %}<tr><td colspan="6"><div class="empty"><i class="bi bi-receipt"></i>No salary slips yet</div></td></tr>{% endfor %}</tbody></table></div></div>
+{% endblock %}

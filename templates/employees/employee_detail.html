@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block title %}{{ e.name }}{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Employee Details</h1><p>Complete record of {{ e.name }}</p></div>
+  <div class="actions"><a class="btn btn-light" href="{% url 'employee_list' %}"><i class="bi bi-arrow-left"></i> Back</a>
+  <a class="btn" href="{% url 'employee_edit' e.id %}"><i class="bi bi-pencil"></i> Edit</a></div></div>
+
+<div class="grid g-main">
+  <div>
+    <div class="card">
+      <div class="profile-head">
+        {% if e.profile_photo %}<img class="big-photo" src="{{ e.profile_photo.url }}" alt="">{% else %}<div class="big-avatar">{{ e.name|first|upper }}</div>{% endif %}
+        <div><h2>{{ e.name }}</h2><p style="color:var(--muted)">{{ e.job }} &bull; {{ e.dname.dname }}</p>
+          {% if e.is_active %}<span class="badge b-Active">Active</span>{% else %}<span class="badge b-Inactive">Inactive</span>{% endif %}
+          {% if e.user %}<span class="badge b-ok">Account activated</span>{% else %}<span class="badge b-warn">Not activated</span>{% endif %}</div>
+      </div>
+      <hr style="border:0;border-top:1px solid var(--line);margin:20px 0">
+      <dl class="kv">
+        <dt>Employee ID</dt><dd>{{ e.empid }}</dd><dt>Phone</dt><dd>{{ e.phone }}</dd><dt>Email</dt><dd>{{ e.email|default:"-" }}</dd>
+        <dt>Joining date</dt><dd>{{ e.joining_date|date:"d M Y" }}</dd><dt>Monthly salary</dt><dd>&#8377;{{ e.salary }}</dd>
+      </dl>
+      {% if e.user %}
+      <form method="post" action="{% url 'employee_reset_access' e.id %}" style="margin-top:18px">{% csrf_token %}
+        <button class="btn btn-light btn-sm" data-confirm="Remove this employee's login? He/she must activate the account again."><i class="bi bi-arrow-counterclockwise"></i> Reset login (forgot password)</button></form>
+      {% endif %}
+    </div>
+
+    <div class="card">
+      <h3><span><i class="bi bi-calendar2-week"></i> Attendance history</span>
+        <form method="get"><input type="month" name="month" value="{{ month }}" onchange="this.form.submit()" style="width:auto"></form></h3>
+      <div class="pill-row" style="margin-bottom:14px">
+        <div class="pill"><b style="color:#16a34a">{{ present }}</b>Present</div><div class="pill"><b style="color:#d97706">{{ half }}</b>Half Day</div>
+        <div class="pill"><b style="color:#ea580c">{{ leave }}</b>Leave</div><div class="pill"><b style="color:#dc2626">{{ absent }}</b>Absent</div></div>
+      <div class="table-wrap"><table><thead><tr><th>Date</th><th>Check in</th><th>Check out</th><th>Hours</th><th>Status</th></tr></thead><tbody>
+        {% for a in records %}<tr><td>{{ a.date|date:"d M Y, D" }}</td><td>{{ a.check_in|time:"h:i A"|default:"-" }}{% if a.is_late %} <span class="badge b-Late">Late</span>{% endif %}</td>
+          <td>{{ a.check_out|time:"h:i A"|default:"-" }}</td><td>{{ a.hours_worked|default:"-" }}</td><td><span class="badge b-{{ a.status|cut:' ' }}">{{ a.status }}</span></td></tr>
+        {% empty %}<tr><td colspan="5"><div class="empty">No records in this month</div></td></tr>{% endfor %}</tbody></table></div>
+    </div>
+  </div>
+  <div class="card"><h3><span><i class="bi bi-receipt"></i> Salary slips</span></h3>
+    {% for s in slips %}<div class="list-item"><div>{{ s.year }}-{{ s.month|stringformat:"02d" }}</div><b>&#8377;{{ s.net_salary }}</b><a class="btn btn-sm btn-light" href="{% url 'slip_view' s.id %}">Open</a></div>
+    {% empty %}<div class="empty">No slips generated yet</div>{% endfor %}</div>
+</div>
+{% endblock %}

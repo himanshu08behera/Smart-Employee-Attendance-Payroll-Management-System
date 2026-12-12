@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block title %}Salary Slip{% endblock %}
+{% block content %}
+<div class="page-head no-print"><div><h1>Salary Slip</h1></div>
+  <div class="actions"><a class="btn btn-light" href="javascript:history.back()"><i class="bi bi-arrow-left"></i> Back</a>
+    <button class="btn btn-light" onclick="window.print()"><i class="bi bi-printer"></i> Print</button>
+    <a class="btn" href="{% url 'slip_pdf' slip.id %}"><i class="bi bi-file-earmark-pdf"></i> Download PDF</a></div></div>
+<div class="slip">
+  <div class="slip-head"><h2>{{ slip.employee.company.cname }}</h2><div>Salary slip for {{ month_name }} {{ slip.year }}</div></div>
+  <div class="slip-body">
+    <dl class="kv" style="grid-template-columns:130px 1fr 130px 1fr;margin-bottom:22px">
+      <dt>Employee</dt><dd>{{ slip.employee.name }}</dd><dt>Employee ID</dt><dd>{{ slip.employee.empid }}</dd>
+      <dt>Department</dt><dd>{{ slip.employee.dname.dname }}</dd><dt>Designation</dt><dd>{{ slip.employee.job }}</dd>
+      <dt>Joining date</dt><dd>{{ slip.employee.joining_date|date:"d M Y" }}</dd><dt>Working days</dt><dd>{{ slip.working_days }}</dd>
+    </dl>
+    <div class="pill-row" style="margin-bottom:22px">
+      <div class="pill"><b style="color:#16a34a">{{ slip.present_days }}</b>Present</div><div class="pill"><b style="color:#d97706">{{ slip.half_days }}</b>Half Day</div>
+      <div class="pill"><b style="color:#ea580c">{{ slip.leave_days }}</b>Paid Leave</div><div class="pill"><b style="color:#dc2626">{{ slip.absent_days }}</b>Absent</div>
+      <div class="pill"><b>{{ slip.paid_days }}</b>Paid days</div></div>
+    <table>
+      <tr><td>Monthly salary</td><td class="num">&#8377;{{ slip.basic }}</td></tr>
+      <tr><td>Per day salary</td><td class="num">&#8377;{{ slip.per_day }}</td></tr>
+      <tr><td>Allowances</td><td class="num">+ &#8377;{{ slip.allowances }}</td></tr>
+      <tr><td>Deductions</td><td class="num">- &#8377;{{ slip.deductions }}</td></tr>
+      <tr class="net"><td>NET SALARY</td><td class="num">&#8377;{{ slip.net_salary }}</td></tr>
+    </table>
+    <p style="color:var(--muted);font-size:.8rem;margin-top:16px">Generated on {{ slip.generated_on|date:"d M Y, h:i A" }}. This is a computer generated slip.</p>
+  </div>
+</div>
+{% endblock %}

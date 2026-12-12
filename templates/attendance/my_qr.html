@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}My QR Code{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>My QR Code</h1><p>{{ today|date:"l, d M Y" }}</p></div></div>
+<div class="grid g2">
+  <div class="card" style="text-align:center">
+    <div class="qr-box">
+      <div class="qr-frame"><img src="{% url 'qr_image' %}" alt="Your QR code"></div>
+      <h3 style="justify-content:center;margin-top:18px">{{ employee.name }}</h3>
+      <p style="color:var(--muted)">{{ employee.empid }} &bull; {{ employee.dname.dname }}</p>
+      <p class="hint" style="margin-top:14px;text-align:left"><i class="bi bi-shield-check"></i> This QR is valid <b>only today</b> and works only for your company. Do not share it with anyone. Scan once when you come (check-in) and once when you leave (check-out).</p>
+    </div>
+  </div>
+  <div class="card">
+    <h3><span><i class="bi bi-clock"></i> Today's status</span></h3>
+    {% if att and att.check_in %}
+      <div class="list-item"><span>Check-in</span><b>{{ att.check_in|time:"h:i A" }} {% if att.is_late %}<span class="badge b-Late">Late</span>{% endif %}</b></div>
+      <div class="list-item"><span>Check-out</span><b>{% if att.check_out %}{{ att.check_out|time:"h:i A" }}{% else %}<span class="badge b-Inside">In office</span>{% endif %}</b></div>
+      <div class="list-item"><span>Hours worked</span><b>{{ att.hours_worked|default:"-" }}</b></div>
+      <div class="list-item"><span>Status</span><span class="badge b-{{ att.status|cut:' ' }}">{{ att.status }}</span></div>
+    {% elif att %}
+      <div class="list-item"><span>Status</span><span class="badge b-{{ att.status|cut:' ' }}">{{ att.status }}</span></div>
+    {% else %}
+      <div class="empty"><i class="bi bi-qr-code-scan"></i>You have not scanned yet today. Show this QR code at the office scanner.</div>
+    {% endif %}
+    <div style="margin-top:14px"><a class="btn btn-light btn-sm" href="javascript:location.reload()"><i class="bi bi-arrow-clockwise"></i> Refresh status</a></div>
+  </div>
+</div>
+{% endblock %}

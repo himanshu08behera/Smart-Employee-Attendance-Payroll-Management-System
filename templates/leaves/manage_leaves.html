@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}Manage Leaves{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Manage Leaves</h1><p>Approved leave is automatically marked in attendance</p></div>
+  <div class="actions">{% for s in options %}<a class="btn {% if status != s %}btn-light{% endif %} btn-sm" href="?status={{ s }}">{{ s }}</a>{% endfor %}</div></div>
+<div class="card"><div class="table-wrap"><table><thead><tr><th>Employee</th><th>Type</th><th>From</th><th>To</th><th>Days</th><th>Reason</th><th>Status</th><th>Action</th></tr></thead><tbody>
+  {% for l in leaves %}<tr>
+    <td><div class="emp"><div class="avatar">{{ l.employee.name|first|upper }}</div><div><b>{{ l.employee.name }}</b><small>{{ l.employee.dname.dname }}</small></div></div></td>
+    <td>{{ l.get_leave_type_display }}</td><td>{{ l.from_date|date:"d M Y" }}</td><td>{{ l.to_date|date:"d M Y" }}</td><td>{{ l.total_days }}</td><td>{{ l.reason }}</td>
+    <td><span class="badge b-{{ l.status }}">{{ l.status }}</span></td>
+    <td>{% if l.status != 'Approved' %}<form class="inline" method="post" action="{% url 'leave_action' l.id 'approve' %}">{% csrf_token %}<button class="icon-btn green" title="Approve"><i class="bi bi-check-lg"></i></button></form>{% endif %}
+        {% if l.status != 'Rejected' %}<form class="inline" method="post" action="{% url 'leave_action' l.id 'reject' %}">{% csrf_token %}<button class="icon-btn red" title="Reject"><i class="bi bi-x-lg"></i></button></form>{% endif %}</td></tr>
+  {% empty %}<tr><td colspan="8"><div class="empty"><i class="bi bi-calendar-check"></i>No leave requests here</div></td></tr>{% endfor %}</tbody></table></div></div>
+{% endblock %}

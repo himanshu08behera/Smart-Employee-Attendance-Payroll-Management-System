@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}Movement Log{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Movement Log</h1><p>Every QR scan: who came, when they came and when they left</p></div>
+  <a class="btn" href="{% url 'scanner' %}"><i class="bi bi-qr-code-scan"></i> Open Scanner</a></div>
+<div class="grid g-main">
+  <div class="card">
+    <form class="filters" method="get">
+      <div class="f"><label>Date</label><input type="date" name="date" value="{{ day|date:'Y-m-d' }}" onchange="this.form.submit()"></div>
+      <div class="f grow"><label>Employee</label><input type="text" name="q" value="{{ q }}" placeholder="Name or ID"></div>
+      <div><button class="btn" type="submit"><i class="bi bi-search"></i> Filter</button></div>
+    </form>
+    <div class="table-wrap"><table><thead><tr><th>Time</th><th>Employee</th><th>Department</th><th>Action</th><th>Note</th></tr></thead><tbody>
+      {% for l in logs %}<tr><td>{{ l.scanned_at|time:"h:i:s A" }}</td>
+        <td><div class="emp"><div class="avatar">{{ l.employee.name|first|upper }}</div><div><b>{{ l.employee.name }}</b><small>{{ l.employee.empid }}</small></div></div></td>
+        <td>{{ l.employee.dname.dname }}</td>
+        <td>{% if l.action == 'Check In' %}<span class="badge b-ok">Check In</span>{% elif l.action == 'Check Out' %}<span class="badge b-Inside">Check Out</span>{% else %}<span class="badge b-grey">{{ l.action }}</span>{% endif %}</td>
+        <td>{{ l.note|default:"-" }}</td></tr>
+      {% empty %}<tr><td colspan="5"><div class="empty"><i class="bi bi-activity"></i>No scans on this date</div></td></tr>{% endfor %}</tbody></table></div>
+  </div>
+  <div class="card"><h3><span><i class="bi bi-door-open"></i> Inside office now</span><span class="badge b-Inside">{{ inside|length }}</span></h3>
+    {% for a in inside %}<div class="list-item"><div class="emp"><div class="avatar">{{ a.employee.name|first|upper }}</div><div>{{ a.employee.name }}<small>since {{ a.check_in|time:"h:i A" }}</small></div></div></div>
+    {% empty %}<div class="empty">Nobody is inside</div>{% endfor %}</div>
+</div>
+{% endblock %}

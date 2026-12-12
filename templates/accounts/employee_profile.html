@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}My Profile{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>My Profile</h1><p>These details are saved by your company. Contact HR to change them.</p></div></div>
+<div class="card">
+  <div class="profile-head">
+    {% if e.profile_photo %}<img class="big-photo" src="{{ e.profile_photo.url }}" alt="">{% else %}<div class="big-avatar">{{ e.name|first|upper }}</div>{% endif %}
+    <div><h2>{{ e.name }}</h2><p style="color:var(--muted)">{{ e.job }} &bull; {{ e.dname.dname }}</p><span class="badge b-Active">{{ e.empid }}</span></div>
+  </div>
+  <hr style="border:0;border-top:1px solid var(--line);margin:22px 0">
+  <dl class="kv">
+    <dt>Company</dt><dd>{{ e.company.cname }}</dd>
+    <dt>Phone</dt><dd>{{ e.phone }}</dd>
+    <dt>Email</dt><dd>{{ e.email|default:"-" }}</dd>
+    <dt>Joining date</dt><dd>{{ e.joining_date|date:"d M Y" }}</dd>
+    <dt>Monthly salary</dt><dd>&#8377;{{ e.salary }}</dd>
+  </dl>
+</div>
+{% endblock %}

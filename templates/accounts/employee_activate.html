@@ -1,0 +1,24 @@
+{% extends 'accounts/auth_base.html' %}
+{% block title %}Activate Account{% endblock %}
+{% block theme %}employee{% endblock %}
+{% block side_title %}Activate your account{% endblock %}
+{% block side_text %}Only employees added by their company can activate. Your details must match the company records.{% endblock %}
+{% block side_list %}
+<li><i class="bi bi-building"></i> Company code from your HR</li>
+<li><i class="bi bi-person-vcard"></i> Your Employee ID</li>
+<li><i class="bi bi-telephone"></i> Phone number given to the company</li>
+{% endblock %}
+{% block form %}
+<h2>Activate account</h2>
+<p class="sub">Set your password to start using the portal</p>
+<form method="post">
+  {% csrf_token %}
+  <div class="field"><label>Company code</label><input type="text" name="ccode" value="{{ request.POST.ccode }}" required></div>
+  <div class="field"><label>Employee ID</label><input type="text" name="empid" value="{{ request.POST.empid }}" required></div>
+  <div class="field"><label>Registered phone number</label><input type="text" name="phone" value="{{ request.POST.phone }}" required></div>
+  <div class="field"><label>New password</label><input type="password" name="password" required></div>
+  <div class="field"><label>Confirm password</label><input type="password" name="cpassword" required></div>
+  <button class="btn" type="submit"><i class="bi bi-check-circle"></i> Activate</button>
+</form>
+<div class="auth-links"><a href="{% url 'employee_login' %}">Already activated? Login</a><a href="{% url 'home' %}">Back</a></div>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends 'accounts/auth_base.html' %}
+{% block title %}Company Login{% endblock %}
+{% block side_title %}Company Login{% endblock %}
+{% block side_text %}Manage employees, attendance and payroll from one place.{% endblock %}
+{% block side_list %}
+<li><i class="bi bi-check2-circle"></i> Scan daily QR codes with your webcam</li>
+<li><i class="bi bi-check2-circle"></i> See every employee's movement</li>
+<li><i class="bi bi-check2-circle"></i> Automatic salary slips and reports</li>
+{% endblock %}
+{% block form %}
+<h2>Welcome back</h2>
+<p class="sub">Login to your company account</p>
+<form method="post">
+  {% csrf_token %}
+  <div class="field"><label>Username</label><input type="text" name="username" required autofocus></div>
+  <div class="field"><label>Password</label><input type="password" name="password" required></div>
+  <button class="btn" type="submit"><i class="bi bi-box-arrow-in-right"></i> Login</button>
+</form>
+<div class="auth-links">
+  <a href="{% url 'company_register' %}">Register your company</a>
+  <a href="{% url 'employee_login' %}">I am an employee</a>
+</div>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends 'accounts/auth_base.html' %}
+{% block title %}Employee Login{% endblock %}
+{% block theme %}employee{% endblock %}
+{% block side_title %}Employee Login{% endblock %}
+{% block side_text %}Get your personal QR code, check attendance and download salary slips.{% endblock %}
+{% block side_list %}
+<li><i class="bi bi-check2-circle"></i> A new QR code every day</li>
+<li><i class="bi bi-check2-circle"></i> Only you can see your details</li>
+<li><i class="bi bi-check2-circle"></i> Apply leave and track salary</li>
+{% endblock %}
+{% block form %}
+<h2>Hello, Employee</h2>
+<p class="sub">Login with the details given by your company</p>
+<form method="post">
+  {% csrf_token %}
+  <div class="field"><label>Company code</label><input type="text" name="ccode" placeholder="e.g. CMP1234" value="{{ request.POST.ccode }}" required autofocus></div>
+  <div class="field"><label>Employee ID</label><input type="text" name="empid" placeholder="e.g. EMP001" value="{{ request.POST.empid }}" required></div>
+  <div class="field"><label>Password</label><input type="password" name="password" required></div>
+  <button class="btn" type="submit"><i class="bi bi-box-arrow-in-right"></i> Login</button>
+</form>
+<div class="auth-links">
+  <a href="{% url 'employee_activate' %}">First time? Activate account</a>
+  <a href="{% url 'company_login' %}">I am a company</a>
+</div>
+{% endblock %}

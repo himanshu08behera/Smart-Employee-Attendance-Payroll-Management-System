@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block title %}Salary Prediction{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Salary Prediction</h1><p>Expected salary for {{ today|date:"F Y" }} if attendance continues like it is now</p></div></div>
+<div class="hint">How it works: we look at how many days each employee was paid until yesterday, find the attendance rate, and use the same rate for the full month.</div>
+<div class="card"><div class="table-wrap"><table><thead><tr><th>Employee</th><th class="num">Days passed</th><th class="num">Paid so far</th><th class="num">Attendance rate</th><th class="num">Expected paid days</th><th class="num">Expected salary</th></tr></thead><tbody>
+  {% for r in rows %}<tr><td><div class="emp"><div class="avatar">{{ r.e.name|first|upper }}</div><div><b>{{ r.e.name }}</b><small>Monthly: &#8377;{{ r.e.salary }}</small></div></div></td>
+    <td class="num">{{ r.p.elapsed }} / {{ r.p.total_wd }}</td><td class="num">{{ r.p.paid_so_far }}</td><td class="num">{{ r.p.rate }}%</td>
+    <td class="num">{{ r.p.expected_days }}</td><td class="num"><b>&#8377;{{ r.p.expected_salary }}</b></td></tr>
+  {% empty %}<tr><td colspan="6"><div class="empty">No active employees</div></td></tr>{% endfor %}</tbody></table></div></div>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}Attendance History{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Attendance History</h1><p>Look up the attendance of any employee between two dates</p></div></div>
+<div class="card">
+  <form class="filters" method="get">
+    <div class="f grow"><label>Employee</label><select name="employee" required><option value="">Select employee</option>
+      {% for e in emps %}<option value="{{ e.id }}" {% if empid == e.id|stringformat:"s" %}selected{% endif %}>{{ e.name }} ({{ e.empid }})</option>{% endfor %}</select></div>
+    <div class="f"><label>From</label><input type="date" name="from" value="{{ from_date|date:'Y-m-d' }}"></div>
+    <div class="f"><label>To</label><input type="date" name="to" value="{{ to_date|date:'Y-m-d' }}"></div>
+    <div class="f"><label>Status</label><select name="status"><option value="">All</option>{% for s in statuses %}<option value="{{ s }}" {% if status == s %}selected{% endif %}>{{ s }}</option>{% endfor %}</select></div>
+    <div><button class="btn" type="submit"><i class="bi bi-search"></i> Search</button></div>
+  </form>
+  {% if records is not None %}
+  <div class="table-wrap"><table><thead><tr><th>Date</th><th>Check in</th><th>Check out</th><th>Hours</th><th>Status</th><th>Remarks</th></tr></thead><tbody>
+    {% for a in records %}<tr><td>{{ a.date|date:"d M Y, D" }}</td><td>{{ a.check_in|time:"h:i A"|default:"-" }}{% if a.is_late %} <span class="badge b-Late">Late</span>{% endif %}</td>
+      <td>{{ a.check_out|time:"h:i A"|default:"-" }}</td><td>{{ a.hours_worked|default:"-" }}</td><td><span class="badge b-{{ a.status|cut:' ' }}">{{ a.status }}</span></td><td>{{ a.remarks|default:"-" }}</td></tr>
+    {% empty %}<tr><td colspan="6"><div class="empty"><i class="bi bi-calendar2"></i>No records found</div></td></tr>{% endfor %}</tbody></table></div>
+  {% else %}<div class="empty"><i class="bi bi-search"></i>Select an employee to see the history</div>{% endif %}
+</div>
+{% endblock %}

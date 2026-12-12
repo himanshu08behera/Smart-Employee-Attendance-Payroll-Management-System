@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block title %}Monthly Report{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Monthly Attendance &amp; Payroll Report</h1><p>{{ month_name }} {{ year }} &bull; Total payable <b>&#8377;{{ total }}</b></p></div>
+  <div class="actions no-print"><button class="btn btn-light" onclick="window.print()"><i class="bi bi-printer"></i> Print</button>
+    <a class="btn" href="{% url 'report_csv' %}?month={{ month }}&year={{ year }}"><i class="bi bi-download"></i> Download CSV</a></div></div>
+<div class="card">
+  <form class="filters no-print" method="get">
+    <div class="f"><label>Month</label><select name="month">{% for n,m in months %}<option value="{{ n }}" {% if n == month %}selected{% endif %}>{{ m }}</option>{% endfor %}</select></div>
+    <div class="f"><label>Year</label><select name="year">{% for y in years %}<option value="{{ y }}" {% if y == year %}selected{% endif %}>{{ y }}</option>{% endfor %}</select></div>
+    <div><button class="btn" type="submit"><i class="bi bi-bar-chart"></i> Show report</button></div></form>
+  <div class="table-wrap"><table><thead><tr><th>Employee</th><th class="num">Working</th><th class="num">Present</th><th class="num">Half</th><th class="num">Leave</th><th class="num">Absent</th><th class="num">Late</th><th class="num">Hours</th><th class="num">Paid days</th><th class="num">Net salary</th></tr></thead><tbody>
+  {% for r in rows %}<tr><td><div class="emp"><div class="avatar">{{ r.e.name|first|upper }}</div><div><b>{{ r.e.name }}</b><small>{{ r.e.empid }} &bull; {{ r.e.dname.dname }}</small></div></div></td>
+    <td class="num">{{ r.s.working_days }}</td><td class="num">{{ r.s.present_days }}</td><td class="num">{{ r.s.half_days }}</td><td class="num">{{ r.s.leave_days }}</td>
+    <td class="num">{{ r.s.absent_days }}</td><td class="num">{{ r.late }}</td><td class="num">{{ r.hours }}</td><td class="num">{{ r.s.paid_days }}</td><td class="num"><b>&#8377;{{ r.s.net_salary }}</b></td></tr>
+  {% empty %}<tr><td colspan="10"><div class="empty"><i class="bi bi-bar-chart"></i>No employees for this month</div></td></tr>{% endfor %}</tbody></table></div>
+</div>
+{% endblock %}

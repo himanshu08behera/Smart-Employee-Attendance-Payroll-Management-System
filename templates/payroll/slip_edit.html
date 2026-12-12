@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}Edit Slip{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Edit Slip</h1><p>{{ slip.employee.name }} &bull; {{ slip.year }}-{{ slip.month|stringformat:"02d" }}</p></div></div>
+<div class="card" style="max-width:520px">
+  <form method="post">{% csrf_token %}
+    <div class="field" style="margin-bottom:14px"><label>Allowances (&#8377;)</label><input type="number" step="0.01" min="0" name="allowances" value="{{ slip.allowances }}"></div>
+    <div class="field" style="margin-bottom:18px"><label>Deductions (&#8377;)</label><input type="number" step="0.01" min="0" name="deductions" value="{{ slip.deductions }}"></div>
+    <div class="actions"><button class="btn" type="submit"><i class="bi bi-save"></i> Save</button><a class="btn btn-light" href="{% url 'slip_list' %}">Cancel</a></div>
+  </form>
+</div>
+{% endblock %}

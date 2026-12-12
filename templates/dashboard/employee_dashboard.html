@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block title %}My Dashboard{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><h1>Hello, {{ employee.name }} &#128075;</h1><p>{{ employee.job }} &bull; {{ employee.dname.dname }} &bull; {{ today|date:"l, d M Y" }}</p></div>
+  <a class="btn" href="{% url 'my_qr' %}"><i class="bi bi-qr-code"></i> Show my QR code</a>
+</div>
+
+<div class="grid g3" style="margin-bottom:20px">
+  <div class="stat s-green"><div class="ic"><i class="bi bi-box-arrow-in-right"></i></div>
+    <div><div class="num" style="font-size:1.5rem">{% if att and att.check_in %}{{ att.check_in|time:"h:i A" }}{% else %}--{% endif %}</div><div class="lbl">Today's Check-in</div></div></div>
+  <div class="stat s-orange"><div class="ic"><i class="bi bi-box-arrow-right"></i></div>
+    <div><div class="num" style="font-size:1.5rem">{% if att and att.check_out %}{{ att.check_out|time:"h:i A" }}{% else %}--{% endif %}</div><div class="lbl">Today's Check-out</div></div></div>
+  <div class="stat s-purple"><div class="ic"><i class="bi bi-currency-rupee"></i></div>
+    <div><div class="num" style="font-size:1.5rem">&#8377;{{ p.expected_salary }}</div><div class="lbl">Expected salary ({{ month_name }})</div></div></div>
+</div>
+
+<div class="grid g-main">
+  <div>
+    <div class="card">
+      <h3><span><i class="bi bi-calendar2-week"></i> {{ month_name }} summary</span><a class="btn btn-light btn-sm" href="{% url 'my_attendance' %}">Full history</a></h3>
+      <div class="pill-row">
+        <div class="pill"><b style="color:#16a34a">{{ present }}</b>Present</div>
+        <div class="pill"><b style="color:#d97706">{{ half }}</b>Half Day</div>
+        <div class="pill"><b style="color:#ea580c">{{ leave }}</b>Leave</div>
+        <div class="pill"><b style="color:#dc2626">{{ absent }}</b>Absent</div>
+      </div>
+      <p style="color:var(--muted);margin-top:14px;font-size:.88rem">Today: {% if att %}<span class="badge b-{{ att.status|cut:' ' }}">{{ att.status }}</span>{% if att.in_office %} <span class="badge b-Inside">In office</span>{% endif %}{% else %}<span class="badge b-NotMarked">Not marked yet</span>{% endif %}</p>
+    </div>
+
+    <div class="card">
+      <h3><span><i class="bi bi-receipt"></i> Latest salary slips</span><a class="btn btn-light btn-sm" href="{% url 'my_slips' %}">View all</a></h3>
+      {% for s in slips %}
+      <div class="list-item"><div>{{ s.year }}-{{ s.month|stringformat:"02d" }}</div><b>&#8377;{{ s.net_salary }}</b><a class="btn btn-sm btn-light" href="{% url 'slip_view' s.id %}">Open</a></div>
+      {% empty %}<div class="empty"><i class="bi bi-receipt"></i>No slips yet</div>{% endfor %}
+    </div>
+  </div>
+
+  <div>
+    {% if pending %}<div class="card" style="border-left:5px solid #f59e0b"><b>{{ pending }}</b> leave request(s) waiting for approval.</div>{% endif %}
+    <div class="card">
+      <h3><span><i class="bi bi-megaphone"></i> Announcements</span><a class="btn btn-light btn-sm" href="{% url 'my_announcements' %}">All</a></h3>
+      {% for a in announcements %}<div class="ann"><h4>{{ a.title }}</h4><p style="font-size:.9rem">{{ a.message|truncatechars:110 }}</p><small>{{ a.created_on|date:"d M Y" }}</small></div>
+      {% empty %}<div class="empty">No announcements</div>{% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

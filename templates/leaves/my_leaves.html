@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}My Leaves{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>My Leaves</h1><p>Apply for leave and track the status</p></div></div>
+<div class="grid g-main">
+  <div class="card"><h3><span><i class="bi bi-list-check"></i> My leave requests</span></h3>
+    <div class="table-wrap"><table><thead><tr><th>Type</th><th>From</th><th>To</th><th>Days</th><th>Reason</th><th>Status</th><th></th></tr></thead><tbody>
+    {% for l in leaves %}<tr><td>{{ l.get_leave_type_display }}</td><td>{{ l.from_date|date:"d M Y" }}</td><td>{{ l.to_date|date:"d M Y" }}</td><td>{{ l.total_days }}</td><td>{{ l.reason }}</td>
+      <td><span class="badge b-{{ l.status }}">{{ l.status }}</span></td>
+      <td>{% if l.status == 'Pending' %}<form class="inline" method="post" action="{% url 'leave_cancel' l.id %}">{% csrf_token %}<button class="icon-btn red" title="Cancel" data-confirm="Cancel this leave request?"><i class="bi bi-x-lg"></i></button></form>{% endif %}</td></tr>
+    {% empty %}<tr><td colspan="7"><div class="empty"><i class="bi bi-calendar-x"></i>No leave requests yet</div></td></tr>{% endfor %}</tbody></table></div></div>
+  <div class="card"><h3><span><i class="bi bi-plus-circle"></i> Apply for leave</span></h3>
+    <form method="post">{% csrf_token %}
+      <div class="field" style="margin-bottom:14px"><label>Leave type</label><select name="leave_type" required>{% for v,l in types %}<option value="{{ v }}">{{ l }}</option>{% endfor %}</select><small>Unpaid leave days are not paid in salary</small></div>
+      <div class="field" style="margin-bottom:14px"><label>From date</label><input type="date" name="from_date" min="{{ today|date:'Y-m-d' }}" required></div>
+      <div class="field" style="margin-bottom:14px"><label>To date</label><input type="date" name="to_date" min="{{ today|date:'Y-m-d' }}" required></div>
+      <div class="field" style="margin-bottom:16px"><label>Reason</label><textarea name="reason" rows="3" maxlength="300" required></textarea></div>
+      <button class="btn" type="submit"><i class="bi bi-send"></i> Send request</button></form></div>
+</div>
+{% endblock %}

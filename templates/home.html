@@ -1,0 +1,58 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PayrollPro | Smart Attendance &amp; Payroll</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+<div class="landing">
+  <div class="wrap">
+    <nav><i class="bi bi-wallet2"></i> PayrollPro</nav>
+
+    <div class="hero">
+      <h1>Smart <span>Attendance &amp; Payroll</span></h1>
+      <p>Daily QR code attendance, leave management and automatic salary slips. Choose how you want to use the application.</p>
+    </div>
+
+    {% if messages %}{% for m in messages %}<div class="msg {{ m.tags }}" style="max-width:520px;margin:0 auto 16px">{{ m }}</div>{% endfor %}{% endif %}
+
+    <div class="choose">
+      <a class="choice" href="{% url 'company_login' %}">
+        <div class="big-ic"><i class="bi bi-building"></i></div>
+        <h2>I am a Company</h2>
+        <p>Manage your team, scan employee QR codes and run the payroll.</p>
+        <ul>
+          <li><i class="bi bi-check-circle-fill"></i> Add employees &amp; departments</li>
+          <li><i class="bi bi-check-circle-fill"></i> Scan QR with webcam, see every move</li>
+          <li><i class="bi bi-check-circle-fill"></i> Approve leaves, generate salary slips</li>
+        </ul>
+        <span class="go">Continue as Company <i class="bi bi-arrow-right"></i></span>
+      </a>
+
+      <a class="choice emp" href="{% url 'employee_login' %}">
+        <div class="big-ic"><i class="bi bi-person-badge"></i></div>
+        <h2>I am an Employee</h2>
+        <p>Use your daily QR code to mark attendance and track your salary.</p>
+        <ul>
+          <li><i class="bi bi-check-circle-fill"></i> Your personal QR code for every day</li>
+          <li><i class="bi bi-check-circle-fill"></i> See only your own attendance &amp; slips</li>
+          <li><i class="bi bi-check-circle-fill"></i> Apply for leave online</li>
+        </ul>
+        <span class="go">Continue as Employee <i class="bi bi-arrow-right"></i></span>
+      </a>
+    </div>
+
+    <div class="feature-row">
+      <div class="feature"><i class="bi bi-qr-code-scan"></i>One-day valid QR codes</div>
+      <div class="feature"><i class="bi bi-shield-lock"></i>Employee sees only own data</div>
+      <div class="feature"><i class="bi bi-calculator"></i>Automatic salary calculation</div>
+      <div class="feature"><i class="bi bi-file-earmark-pdf"></i>PDF salary slips &amp; reports</div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

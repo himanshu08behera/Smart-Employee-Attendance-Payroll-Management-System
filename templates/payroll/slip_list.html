@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}Salary Slips{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Salary Slips</h1><p>{% if show_all %}All months{% else %}{{ month }}/{{ year }}{% endif %} &bull; Total payout <b>&#8377;{{ total }}</b></p></div>
+  <a class="btn" href="{% url 'generate_slip' %}"><i class="bi bi-plus-circle"></i> Generate Slip</a></div>
+<div class="card">
+  <form class="filters" method="get">
+    <div class="f"><label>Month</label><select name="month">{% for n,m in months %}<option value="{{ n }}" {% if n == month %}selected{% endif %}>{{ m }}</option>{% endfor %}</select></div>
+    <div class="f"><label>Year</label><select name="year">{% for y in years %}<option value="{{ y }}" {% if y == year %}selected{% endif %}>{{ y }}</option>{% endfor %}</select></div>
+    <div class="f grow"><label>Employee</label><input type="text" name="q" value="{{ q }}" placeholder="Name or ID"></div>
+    <div class="f"><label class="check" style="margin-top:26px"><input type="checkbox" name="all" value="1" {% if show_all %}checked{% endif %}> All months</label></div>
+    <div><button class="btn" type="submit"><i class="bi bi-funnel"></i> Filter</button></div>
+  </form>
+  <div class="table-wrap"><table><thead><tr><th>Employee</th><th>Period</th><th class="num">Paid days</th><th class="num">Allowances</th><th class="num">Deductions</th><th class="num">Net salary</th><th>Actions</th></tr></thead><tbody>
+  {% for s in slips %}<tr>
+    <td><div class="emp"><div class="avatar">{{ s.employee.name|first|upper }}</div><div><b>{{ s.employee.name }}</b><small>{{ s.employee.empid }}</small></div></div></td>
+    <td>{{ s.year }}-{{ s.month|stringformat:"02d" }}</td><td class="num">{{ s.paid_days }} / {{ s.working_days }}</td>
+    <td class="num">&#8377;{{ s.allowances }}</td><td class="num">&#8377;{{ s.deductions }}</td><td class="num"><b>&#8377;{{ s.net_salary }}</b></td>
+    <td><a class="icon-btn" title="View" href="{% url 'slip_view' s.id %}"><i class="bi bi-eye"></i></a>
+        <a class="icon-btn green" title="Edit allowances / deductions" href="{% url 'slip_edit' s.id %}"><i class="bi bi-pencil"></i></a>
+        <a class="icon-btn" title="PDF" href="{% url 'slip_pdf' s.id %}"><i class="bi bi-file-earmark-pdf"></i></a>
+        <form class="inline" method="post" action="{% url 'slip_delete' s.id %}">{% csrf_token %}<button class="icon-btn red" data-confirm="Delete this slip?"><i class="bi bi-trash"></i></button></form></td></tr>
+  {% empty %}<tr><td colspan="7"><div class="empty"><i class="bi bi-receipt"></i>No slips found. <a href="{% url 'generate_slip' %}">Generate now</a></div></td></tr>{% endfor %}</tbody></table></div>
+</div>
+{% endblock %}

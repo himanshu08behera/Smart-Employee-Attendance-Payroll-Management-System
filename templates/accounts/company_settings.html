@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block title %}Settings{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Company Settings</h1><p>Rules used to decide Present, Half Day and Late</p></div></div>
+
+<div class="grid g-main">
+  <div class="card">
+    <h3><span><i class="bi bi-gear"></i> Attendance rules</span></h3>
+    <form method="post">
+      {% csrf_token %}
+      <div class="form-grid">
+        <div class="field full"><label>Company name</label><input type="text" name="cname" value="{{ c.cname }}" required></div>
+        <div class="field"><label>Shift start time</label><input type="time" name="shift_start" value="{{ c.shift_start|time:'H:i' }}" required></div>
+        <div class="field"><label>Grace minutes (late after this)</label><input type="number" name="grace_minutes" min="0" value="{{ c.grace_minutes }}" required></div>
+        <div class="field"><label>Hours for Full Day (Present)</label><input type="number" step="0.5" min="1" name="full_hours" value="{{ c.full_hours }}" required></div>
+        <div class="field"><label>Hours for Half Day</label><input type="number" step="0.5" min="0.5" name="half_hours" value="{{ c.half_hours }}" required></div>
+      </div>
+      <p class="hint" style="margin-top:16px">Working hours = check-out time minus check-in time. At check-out: hours &ge; full day hours = <b>Present</b>, hours &ge; half day hours = <b>Half Day</b>, less than that = <b>Absent</b>.</p>
+      <button class="btn" type="submit"><i class="bi bi-save"></i> Save settings</button>
+    </form>
+  </div>
+  <div class="card" style="text-align:center">
+    <h3><span><i class="bi bi-key"></i> Company code</span></h3>
+    <div style="font-size:2.4rem;font-weight:800;letter-spacing:3px;color:var(--accent)">{{ c.ccode }}</div>
+    <p style="color:var(--muted);margin-top:8px">Give this code to your employees. They need it with their Employee ID to activate and login.</p>
+  </div>
+</div>
+{% endblock %}

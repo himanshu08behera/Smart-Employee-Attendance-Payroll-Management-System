@@ -1,0 +1,25 @@
+{% extends 'accounts/auth_base.html' %}
+{% block title %}Register Company{% endblock %}
+{% block side_title %}Register your company{% endblock %}
+{% block side_text %}After registration you get a company code. Your employees need this code to activate their accounts.{% endblock %}
+{% block side_list %}
+<li><i class="bi bi-1-circle"></i> Register the company</li>
+<li><i class="bi bi-2-circle"></i> Add departments and employees</li>
+<li><i class="bi bi-3-circle"></i> Employees activate their account</li>
+<li><i class="bi bi-4-circle"></i> Start scanning QR codes</li>
+{% endblock %}
+{% block form %}
+<h2>Create company account</h2>
+<p class="sub">Takes less than a minute</p>
+<form method="post">
+  {% csrf_token %}
+  <div class="field"><label>Company name *</label><input type="text" name="cname" value="{{ request.POST.cname }}" required></div>
+  <div class="field"><label>Your name *</label><input type="text" name="name" value="{{ request.POST.name }}" required></div>
+  <div class="field"><label>Email</label><input type="email" name="email" value="{{ request.POST.email }}"></div>
+  <div class="field"><label>Username *</label><input type="text" name="username" value="{{ request.POST.username }}" required></div>
+  <div class="field"><label>Password *</label><input type="password" name="password" required></div>
+  <div class="field"><label>Confirm password *</label><input type="password" name="cpassword" required></div>
+  <button class="btn" type="submit"><i class="bi bi-building-add"></i> Register</button>
+</form>
+<div class="auth-links"><a href="{% url 'company_login' %}">Already registered? Login</a><a href="{% url 'home' %}">Back</a></div>
+{% endblock %}
