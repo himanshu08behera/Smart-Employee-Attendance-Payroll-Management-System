@@ -1,45 +1,102 @@
-# PayrollPro - Smart Attendance & Payroll (Django)
+# PayrollPro — Smart Employee Attendance & Payroll Management System (Django)
 
-Daily QR code attendance + leave management + automatic salary slips.
-Two sides: **Company** (admin) and **Employee**.
+A modular full-stack Django web application featuring **Company (Admin) and Employee portals**, **daily expiring QR code attendance with webcam scanning**, **leave approval workflows**, and **automated ReportLab PDF salary slip generation**.
 
-## How to run
+---
+
+## Key Features
+- **Dual-Portal Multi-Company Architecture:** Companies register to receive a unique Company Code (e.g., `CMP1001`) and manage departments/employees; employees activate accounts using Company Code + Employee ID + registered phone number.
+- **Daily QR Code Attendance & Webcam Scanner:** Generates date-locked random QR codes per employee daily (`qrcode`, `Pillow`) and validates check-in/check-out scans via webcam (`scanner.js`), rejecting expired, cross-company, or duplicate scans.
+- **Automated Attendance Classification & Movement Log:** Tracks exact check-in/check-out timestamps and classifies daily status (`Present`, `Half Day`, `Absent`) using configurable company hour thresholds.
+- **Leave Management Workflow:** Employees submit leave requests; approved leaves automatically mark attendance records as `Leave`.
+- **Automated Payroll Engine & Reports:** Calculates working days (excluding Sundays), paid days (`Present + 0.5 × Half Day + Paid Leave`), allowances, and deductions—exporting **PDF salary slips** (`reportlab`), **CSV/printable monthly reports**, and salary forecasts.
+- **Demo Data Seeder & Unit Tests:** Includes a custom `seed_demo` management command and automated Django `TestCase` coverage.
+
+---
+
+## Tech Stack
+- **Backend:** Python, Django (`>=5.2`), Django ORM, SQLite
+- **QR & Document Generation:** `qrcode`, `Pillow`, `reportlab` (PDF salary slips)
+- **Frontend:** Django Templates, HTML, CSS, JavaScript (`main.js`, `scanner.js`)
+
+---
+
+## Screenshots
+
+### Portal Landing Page
+![Landing Page](screenshots/landing.png)
+
+### Company Admin Panel (Dashboard, Employees & Payroll Report)
+![Company Dashboard](screenshots/company-dashboard.png)
+![Employees Directory](screenshots/employees.png)
+![Monthly Attendance & Payroll Report](screenshots/payroll-report.png)
+
+### Employee Portal (Dashboard, Daily QR Code & Leave Requests)
+![Employee Dashboard](screenshots/employee-dashboard.png)
+![Employee Daily QR Code](screenshots/employee-qr.png)
+![Employee Leave Management](screenshots/employee-leaves.png)
+
+---
+
+## Architecture Overview
+```text
+Smart-Employee-Attendance-Payroll-Management-System/
+├── SmartAttendancePayroll/     # Project settings & root URL configuration
+├── accounts/                   # Company/Employee registration, activation & auth
+├── employees/                  # Department & Employee CRUD, search & filtering
+├── attendance/                 # Attendance, DailyQR, ScanLog models & QR scanner
+├── leaves/                     # Leave request, approval & auto-attendance sync
+├── payroll/                    # SalarySlip, calculation engine (utils.py), PDF/CSV reports
+├── dashboard/                  # Role-based dashboards, announcements & seed_demo command
+├── screenshots/                # Application screenshots
+├── static/                     # CSS & JavaScript (main.js, scanner.js)
+├── templates/                  # Shared HTML templates
+└── requirements.txt
 ```
+
+---
+
+## Salary Calculation Logic
+- **Per-Day Salary:** `Monthly Salary / Working Days in Month` *(Sundays excluded)*
+- **Paid Days:** `Present Days + (Half Days × 0.5) + Paid Leaves`
+- **Net Salary:** `(Per-Day Salary × Paid Days) + Allowances - Deductions`
+
+---
+
+## Run Locally
+
+1. **Clone the repository and create a virtual environment**
+```bash
+git clone https://github.com/himanshu08behera/Smart-Employee-Attendance-Payroll-Management-System.git
+cd Smart-Employee-Attendance-Payroll-Management-System
+python -m venv venv
+```
+
+Activate the virtual environment:
+- **Windows:** `venv\Scripts\activate`
+- **Mac / Linux:** `source venv/bin/activate`
+
+2. **Install dependencies**
+```bash
 pip install -r requirements.txt
+```
+
+3. **Apply migrations, load sample data, and start the server**
+```bash
 python manage.py migrate
-python manage.py seed_demo        # optional: demo company with data
+python manage.py seed_demo
 python manage.py runserver
 ```
-Open http://127.0.0.1:8000/  (use localhost, the browser allows webcam only on localhost or https)
 
-Demo logins (after seed_demo):
-- Company  : username `democompany`  password `Demo@123`
-- Employee : company code `CMP1001`, Employee ID `EMP001`, password `Emp@1234`
+Open `http://127.0.0.1:8000/` in your browser *(use `localhost` / `127.0.0.1` so the browser allows webcam access for the QR scanner)*.
 
-Run the test cases: `python manage.py test`
+### Demo Credentials (created by `seed_demo`)
+- **Company Admin:** Username `democompany` | Password `Demo@123`
+- **Employee Portal:** Company Code `CMP1001` | Employee ID `EMP001` | Password `Emp@1234`
 
-## How it works
-1. Company registers -> gets a **company code** (example CMP1234).
-2. Company adds departments and employees (only these people can use the employee side).
-3. Employee opens "I am an Employee" -> **Activate account** with company code + Employee ID + registered phone number, sets a password.
-4. Every day the employee opens **My QR Code**. A new random QR is created for that day (valid only that date).
-5. Company opens **QR Scanner** (webcam). 1st scan = check-in, 2nd scan = check-out.
-   - hours >= full day hours -> Present, >= half day hours -> Half Day, less -> Absent (set in Company Settings)
-   - QR of another company / old date / fake QR is rejected, duplicate scans are ignored
-6. Every scan is saved in **Movement Log** (who came, when, when left).
-7. Employees apply leave, company approves -> attendance is marked as Leave automatically.
-8. Company generates salary slips (PDF), monthly report (CSV / print) and salary prediction.
+---
 
-## Salary formula
-- per day salary = monthly salary / working days of the month (Sundays are off)
-- paid days = present + (half days x 0.5) + paid leave
-- net salary = per day salary x paid days + allowances - deductions
-
-## Project structure (one app for one work)
-- accounts   : company/employee register, login, activation, settings, change password
-- employees  : Department, Employee model + CRUD + search/filter
-- attendance : Attendance, DailyQR, ScanLog models, QR generate + scanner
-- leaves     : leave apply / approve / reject
-- payroll    : SalarySlip, salary calculation (payroll/utils.py), PDF, reports, prediction
-- dashboard  : dashboards of both sides, announcements, seed_demo command
-- templates/ , static/css/style.css , static/js (main.js, scanner.js)
+## Running Tests
+```bash
+python manage.py test
+```
