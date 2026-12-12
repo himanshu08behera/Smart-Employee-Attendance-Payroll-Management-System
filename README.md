@@ -24,17 +24,17 @@ A modular full-stack Django web application featuring **Company (Admin) and Empl
 ## Screenshots
 
 ### Portal Landing Page
-![Landing Page](screenshots/landing.png)
+![Landing Page](screenshotss/landing.png)
 
 ### Company Admin Panel (Dashboard, Employees & Payroll Report)
-![Company Dashboard](screenshots/company-dashboard.png)
-![Employees Directory](screenshots/employees.png)
-![Monthly Attendance & Payroll Report](screenshots/payroll-report.png)
+![Company Dashboard](screenshotss/company-dashboard.png)
+![Employees Directory](screenshotss/employees.png)
+![Monthly Attendance & Payroll Report](screenshotss/payroll-report.png)
 
 ### Employee Portal (Dashboard, Daily QR Code & Leave Requests)
-![Employee Dashboard](screenshots/employee-dashboard.png)
-![Employee Daily QR Code](screenshots/employee-qr.png)
-![Employee Leave Management](screenshots/employee-leaves.png)
+![Employee Dashboard](screenshotss/employee-dashboard.png)
+![Employee Daily QR Code](screenshotss/employee-qr.png)
+![Employee Leave Management](screenshotss/employee-leaves.png)
 
 ---
 
